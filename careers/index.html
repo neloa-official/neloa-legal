@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#7a42f4">
+  <meta name="description" content="Explore job openings at NELOA Technologies Private Limited and apply directly to the NELOA hiring team.">
+  <title>Careers at NELOA Technologies Private Limited</title>
+  <link rel="canonical" href="https://neloa.in/careers/">
+  <link rel="icon" href="../assets/neloa-icon.jpg">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="../homepage.css">
+  <link rel="stylesheet" href="../careers.css">
+  <link rel="stylesheet" href="../site-menu.css">
+  <script src="../site-menu.js" defer></script>
+  <script src="../site.js" defer></script>
+  <script src="../careers.js" defer></script>
+</head>
+<body>
+  <a class="site-skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="../" aria-label="NELOA home">
+        <img src="../assets/neloa-icon.jpg" width="46" height="46" alt="">
+        <span><strong>NELOA</strong><small>People · Voices · Real Connections</small></span>
+      </a>
+      <nav class="desktop-nav" aria-label="Main navigation">
+        <a href="../">Home</a>
+        <a href="../#features">Features</a>
+        <a href="../#safety">Safety</a>
+        <a href="../community-guidelines.html">Community</a>
+        <a class="active" href="./" aria-current="page">Careers</a>
+      </nav>
+      <a class="menu-trigger" href="../support.html#help-topics" data-site-menu>
+        <span class="menu-trigger-icon" aria-hidden="true"></span>Menu
+      </a>
+      <a class="top-cta" href="https://play.google.com/store/apps/details?id=com.neloa.app">Get App</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="careers-hero" aria-labelledby="careers-title">
+      <div class="shell careers-hero-inner">
+        <div>
+          <p class="eyebrow">NELOA Technologies Private Limited</p>
+          <h1 id="careers-title">Build for better<br><em>conversations.</em></h1>
+          <p>Help build a social voice app where people can meet, talk and play together. Explore our open roles and apply directly to the NELOA hiring team.</p>
+          <div class="button-row">
+            <a class="button button-primary" href="#openings">See open positions</a>
+            <a class="button button-outline" href="https://www.linkedin.com/in/neloa-admin-288396453" target="_blank" rel="noopener noreferrer">Find us on LinkedIn</a>
+          </div>
+        </div>
+        <div class="career-art" aria-hidden="true">
+          <div class="career-orbit"></div>
+          <span class="signal-icon"><i></i><i></i><i></i><i></i><i></i></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section shell jobs" id="openings" aria-labelledby="openings-title">
+      <div class="section-intro">
+        <div><h2 id="openings-title">Open positions</h2></div>
+        <p>Choose a role to see the details and send your application.</p>
+      </div>
+      <div class="jobs-state" id="jobs-state">
+        <p id="jobs-message" role="status">Loading open positions…</p>
+        <button class="button button-dark" id="retry-jobs" type="button" hidden>Try again</button>
+        <a class="button button-dark" id="all-openings" href="./#openings" hidden>All open positions</a>
+        <noscript><p>Enable JavaScript to load current openings and apply.</p></noscript>
+      </div>
+      <div id="jobs-board" hidden>
+        <div class="jobs-filters" id="jobs-filters" hidden>
+          <label for="job-search">Search openings<input type="search" id="job-search" placeholder="Role, team or location"></label>
+          <label for="job-type">Employment type
+            <select id="job-type">
+              <option value="">All types</option>
+              <option value="full-time">Full-time</option>
+              <option value="part-time">Part-time</option>
+              <option value="contract">Contract</option>
+              <option value="internship">Internship</option>
+            </select>
+          </label>
+        </div>
+        <p class="jobs-count" id="jobs-count" role="status"></p>
+        <div class="job-list" id="job-list"></div>
+      </div>
+
+      <div id="role-view" hidden>
+        <a class="back-link" href="./#openings">All open positions</a>
+        <div class="role-layout">
+          <article class="role-text" aria-labelledby="role-title">
+            <p class="eyebrow" id="role-team"></p>
+            <h3 id="role-title"></h3>
+            <p class="role-meta" id="role-meta"></p>
+            <h4>About this role</h4>
+            <p class="role-description" id="role-description"></p>
+          </article>
+
+          <form class="application-form" id="job-application" aria-labelledby="apply-title">
+            <h3 id="apply-title">Apply for this role</h3>
+            <fieldset>
+              <div class="form-fields">
+                <label for="applicant-name">Full name<input id="applicant-name" name="name" autocomplete="name" maxlength="120" required></label>
+                <label for="applicant-email">Email address<input id="applicant-email" name="email" type="email" autocomplete="email" maxlength="254" required></label>
+                <label for="applicant-phone">Phone <span>(optional)</span><input id="applicant-phone" name="phone" type="tel" autocomplete="tel" maxlength="40"></label>
+                <label for="applicant-languages">Languages <span>(optional)</span><input id="applicant-languages" name="languages" maxlength="140"></label>
+                <label class="form-wide" for="applicant-resume">Résumé or portfolio link <span>(optional)</span>
+                  <input id="applicant-resume" name="resumeUrl" type="url" placeholder="https://" maxlength="1200" aria-describedby="resume-hint">
+                  <small id="resume-hint">Use an HTTPS link that the hiring team can open.</small>
+                </label>
+                <label class="form-wide" for="applicant-note">A short note <span>(optional)</span><textarea id="applicant-note" name="note" rows="4" maxlength="1600"></textarea></label>
+                <div class="form-trap" aria-hidden="true">
+                  <label for="applicant-website">Leave this field empty</label>
+                  <input id="applicant-website" name="website" tabindex="-1" autocomplete="off">
+                </div>
+              </div>
+              <label class="form-consent">
+                <input type="checkbox" name="acknowledged" required>
+                <span>I understand NELOA Technologies Private Limited will use these details to review my application and contact me about my application.</span>
+              </label>
+              <button class="button button-dark" type="submit">Send application</button>
+            </fieldset>
+            <p id="application-status" class="form-status" role="status" tabindex="-1" hidden></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="support">
+    <div class="footer-top">
+      <div class="footer-company">
+        <a class="brand footer-brand" href="../" aria-label="NELOA home">
+          <img src="../assets/neloa-icon.jpg" width="46" height="46" alt=""><span><strong>NELOA</strong></span>
+        </a>
+        <p>NELOA Technologies Private Limited</p>
+      </div>
+      <nav class="footer-links" aria-label="Help and policies">
+        <a href="../support.html">Contact Support</a>
+        <a href="../privacy-policy.html">Privacy Policy</a>
+        <a href="../terms.html">Terms of Use</a>
+        <a href="../community-guidelines.html">Community Guidelines</a>
+        <a href="../child-safety.html">Child Safety Standards</a>
+        <a href="../account-deletion.html">Delete Account</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 NELOA Technologies Private Limited</span>
+      <nav class="footer-links" aria-label="Company and social links">
+        <a href="./" aria-current="page">Careers</a>
+        <a href="https://www.instagram.com/neloa.official/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://www.facebook.com/people/NELOAOfficial/61594728968595/" target="_blank" rel="noopener noreferrer">Facebook · NELOA Official</a>
+        <a href="https://www.facebook.com/people/Neloa-App/61594973637909/" target="_blank" rel="noopener noreferrer">Facebook · Neloa App</a>
+        <a href="https://www.linkedin.com/in/neloa-admin-288396453" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
