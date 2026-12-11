@@ -8,6 +8,7 @@
   const root = document.currentScript.src;
   const links = [
     ['Contact Support', 'support.html'],
+    ['About NELOA Ads', 'ads.html'],
     ['Privacy Policy', 'privacy-policy.html'],
     ['Terms of Use', 'terms.html'],
     ['Community Guidelines', 'community-guidelines.html'],
