@@ -4,17 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#7a42f4">
-  <meta name="description" content="Explore job openings at NELOA Technologies Private Limited and apply directly to the NELOA hiring team.">
+  <meta name="description" content="Check current openings at NELOA Technologies Private Limited or register your interest in future opportunities.">
   <title>Careers at NELOA Technologies Private Limited</title>
   <link rel="canonical" href="https://neloa.in/careers/">
   <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="../homepage.css">
-  <link rel="stylesheet" href="../careers.css">
+  <link rel="stylesheet" href="../careers.css?v=20261221">
   <link rel="stylesheet" href="../site-menu.css">
   <script src="../site-menu.js" defer></script>
   <script src="../site.js" defer></script>
-  <script src="../careers.js" defer></script>
+  <script src="../careers.js?v=20261221" defer></script>
 </head>
 <body>
   <a class="site-skip" href="#main">Skip to content</a>
@@ -34,7 +34,7 @@
       <a class="menu-trigger" href="../support.html#help-topics" data-site-menu>
         <span class="menu-trigger-icon" aria-hidden="true"></span>Menu
       </a>
-      <a class="top-cta" href="https://play.google.com/store/apps/details?id=com.neloa.app">Get App</a>
+      <a class="top-cta" href="../download/">Get App</a>
     </div>
   </header>
 
@@ -44,9 +44,10 @@
         <div>
           <p class="eyebrow">NELOA Technologies Private Limited</p>
           <h1 id="careers-title">Build for better<br><em>conversations.</em></h1>
-          <p>Help build a social voice app where people can meet, talk and play together. Explore our open roles and apply directly to the NELOA hiring team.</p>
+          <p>Help people feel at home in a live audio room or find an answer when they need support. Tell us what kind of work interests you.</p>
           <div class="button-row">
-            <a class="button button-primary" href="#openings">See open positions</a>
+            <a class="button button-primary" href="./?interest=1#openings" id="interest-link">Register interest</a>
+            <a class="button button-outline" href="./#openings">Current openings</a>
             <a class="button button-outline" href="https://www.linkedin.com/in/neloa-admin-288396453" target="_blank" rel="noopener noreferrer">Find us on LinkedIn</a>
           </div>
         </div>
@@ -60,12 +61,13 @@
     <section class="section shell jobs" id="openings" aria-labelledby="openings-title">
       <div class="section-intro">
         <div><h2 id="openings-title">Open positions</h2></div>
-        <p>Choose a role to see the details and send your application.</p>
+        <p id="openings-intro">See current roles or leave your details for a future opportunity.</p>
       </div>
       <div class="jobs-state" id="jobs-state">
         <p id="jobs-message" role="status">Loading open positions…</p>
         <button class="button button-dark" id="retry-jobs" type="button" hidden>Try again</button>
         <a class="button button-dark" id="all-openings" href="./#openings" hidden>All open positions</a>
+        <a class="button button-primary" id="future-link" href="./?interest=1#openings" hidden>Register interest</a>
         <noscript><p>Enable JavaScript to load current openings and apply.</p></noscript>
       </div>
       <div id="jobs-board" hidden>
@@ -92,7 +94,7 @@
             <p class="eyebrow" id="role-team"></p>
             <h3 id="role-title"></h3>
             <p class="role-meta" id="role-meta"></p>
-            <h4>About this role</h4>
+            <h4 id="role-heading">About this role</h4>
             <p class="role-description" id="role-description"></p>
           </article>
 
@@ -100,6 +102,14 @@
             <h3 id="apply-title">Apply for this role</h3>
             <fieldset>
               <div class="form-fields">
+                <label class="form-wide" id="interest-field" for="interest-area" hidden>Area of interest
+                  <select id="interest-area" name="interestArea" disabled>
+                    <option value="">Choose an area</option>
+                    <option value="support">Customer Care</option>
+                    <option value="community">Community &amp; live rooms</option>
+                    <option value="other">Other</option>
+                  </select>
+                </label>
                 <label for="applicant-name">Full name<input id="applicant-name" name="name" autocomplete="name" maxlength="120" required></label>
                 <label for="applicant-email">Email address<input id="applicant-email" name="email" type="email" autocomplete="email" maxlength="254" required></label>
                 <label for="applicant-phone">Phone <span>(optional)</span><input id="applicant-phone" name="phone" type="tel" autocomplete="tel" maxlength="40"></label>
@@ -116,7 +126,7 @@
               </div>
               <label class="form-consent">
                 <input type="checkbox" name="acknowledged" required>
-                <span>I understand NELOA Technologies Private Limited will use these details to review my application and contact me about my application.</span>
+                <span><span id="consent-copy">I understand NELOA Technologies Private Limited will use these details to review my application and contact me about my application.</span> <a href="../privacy-policy.html" target="_blank" rel="noopener">Privacy Policy</a></span>
               </label>
               <button class="button button-dark" type="submit">Send application</button>
             </fieldset>
@@ -152,6 +162,7 @@
         <a href="https://www.facebook.com/people/NELOAOfficial/61594728968595/" target="_blank" rel="noopener noreferrer">Facebook · NELOA Official</a>
         <a href="https://www.facebook.com/people/Neloa-App/61594973637909/" target="_blank" rel="noopener noreferrer">Facebook · Neloa App</a>
         <a href="https://www.linkedin.com/in/neloa-admin-288396453" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://www.youtube.com/@NELOAAdmin" target="_blank" rel="noopener noreferrer">YouTube</a>
       </nav>
     </div>
   </footer>

@@ -73,7 +73,7 @@
 .jobs-state p, .job-row h3 { margin: 0; }
 .jobs-filters, .form-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
 .jobs-filters label, .form-fields label { display: block; font-size: .94rem; font-weight: 750; }
-.jobs-filters input, .jobs-filters select, .form-fields input, .form-fields textarea {
+.jobs-filters input, .jobs-filters select, .form-fields select, .form-fields input, .form-fields textarea {
   display: block;
   width: 100%;
   min-height: 44px;
@@ -89,6 +89,9 @@
 .form-fields small { display: block; margin-top: .18rem; color: #6b6074; font-weight: 550; }
 .form-fields span { color: #6b6074; font-weight: 550; }
 .form-fields textarea { resize: vertical; }
+.role-layout > *, .application-form, .form-fields label { min-width: 0; }
+.form-consent a { color: #5429b9; font-weight: 650; }
+.role-description a { color: #5429b9; }
 .jobs-count, .role-meta { margin: .48rem 0; color: #62566e; }
 .job-list { display: grid; gap: .6rem; }
 .job-row .eyebrow, .role-text .eyebrow { margin: 0 0 .4rem; }

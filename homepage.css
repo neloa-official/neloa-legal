@@ -10,11 +10,20 @@ main [id] { scroll-margin-top: 5.75rem; }
 .top-cta { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
 .top-cta, .primary-btn { background: linear-gradient(100deg, #6535eb, #be2c75); }
 .hero .eyebrow, .showcase .eyebrow { margin: 0; }
+.hero .hero-actions { margin: 1.3rem 0 .6rem; gap: .65rem; }
+.hero .browser-cta { background: #fff; border-color: #ac93e8; color: #5328b0; }
+.hero .browser-cta:hover { background: #f3ebff; }
+.hero .hero-copy > p.web-hint { font-size: .9rem; margin-block: 0 1rem; color: #54486a; }
+@media (max-width: 600px) {
+  .hero .hero-actions { grid-template-columns: minmax(0, 1fr); max-width: 24rem; margin-inline: auto; }
+  .hero .hero-actions a { min-height: 48px; padding-block: .65rem; }
+}
 .hero-visual { isolation: isolate; }
 .phone, .screen-card { display: block; }
 .phone:focus-visible, .screen-card:focus-visible { z-index: 6; }
 .phone img, .screen-card img { object-position: center top; }
 .trust-row span { font-weight: 650; }
+.trust-row a { align-self: center; font-size: .87rem; font-weight: 700; color: #542abd; text-underline-offset: .2em; }
 .feature-card {
   min-width: 0;
   min-height: 0;

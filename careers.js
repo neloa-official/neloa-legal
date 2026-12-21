@@ -16,6 +16,9 @@ const formFields = form.querySelector('fieldset');
 const submitButton = form.querySelector('[type="submit"]');
 const applicationStatus = document.querySelector('#application-status');
 const requestedId = new URLSearchParams(location.search).get('role');
+const futureInterest = requestedId === null && new URLSearchParams(location.search).get('interest') === '1';
+const futureLink = document.querySelector('#future-link');
+const interestArea = document.querySelector('#interest-area');
 const employmentLabels = {
   'full-time': 'Full-time',
   'part-time': 'Part-time',
@@ -81,6 +84,28 @@ function showRole(job) {
   roleView.hidden = false;
 }
 
+function showInterestForm() {
+  document.querySelector('#openings-title').textContent = 'Future opportunities';
+  document.querySelector('#openings-intro').textContent = 'Tell us where you’d like to contribute.';
+  document.querySelector('#interest-link').href = '#openings';
+  document.querySelector('#role-team').textContent = 'NELOA Careers';
+  document.querySelector('#role-title').textContent = 'Stay in touch';
+  document.querySelector('#role-meta').hidden = true;
+  document.querySelector('#role-heading').textContent = 'What happens next?';
+  document.querySelector('#role-description').textContent =
+    'This form registers interest in future roles. It is not a vacancy announcement. Our team may contact you if a suitable role opens.\n\nWe keep one record per email address. To update an existing record, contact support.';
+  document.querySelector('#apply-title').textContent = 'Register your interest';
+  document.querySelector('#interest-field').hidden = false;
+  interestArea.disabled = false;
+  interestArea.required = true;
+  document.querySelector('#consent-copy').textContent =
+    'I agree that NELOA Technologies Private Limited may keep these details to consider me for future roles and contact me about them.';
+  submitButton.textContent = 'Register interest';
+  document.title = 'Register interest · NELOA Careers';
+  jobsState.hidden = true;
+  roleView.hidden = false;
+}
+
 function isJob(job) {
   return job && typeof job === 'object' &&
     /^[A-Za-z0-9_.@:-]{1,128}$/.test(job.id || '') &&
@@ -102,6 +127,12 @@ async function loadJobs() {
   }
 
   jobs = data.jobs;
+  if (futureInterest) {
+    if (data.acceptsInterest === true) showInterestForm();
+    else hiringState('Registration is temporarily unavailable. Please try again later.', { retry: true, returnToList: true });
+    return;
+  }
+  futureLink.hidden = !data.acceptsInterest;
   if (requestedId !== null) {
     const match = jobs.find((job) => job.id === requestedId);
     if (match) showRole(match);
@@ -109,7 +140,7 @@ async function loadJobs() {
     return;
   }
   if (!jobs.length) {
-    hiringState('There are no open positions right now. Check back for future opportunities.');
+    hiringState('There are no open positions right now. You can register interest in future roles.');
     return;
   }
   jobsState.hidden = true;
@@ -128,7 +159,7 @@ function showApplicationStatus(message, status) {
 form.elements.resumeUrl.addEventListener('input', (event) => event.target.setCustomValidity(''));
 form.addEventListener('submit', async (event) => {
   event.preventDefault();
-  if (!currentRole || formFields.disabled) return;
+  if ((!currentRole && !futureInterest) || roleView.hidden || formFields.disabled) return;
   const input = Object.fromEntries(new FormData(form));
   const resume = form.elements.resumeUrl;
   if (input.resumeUrl && !input.resumeUrl.trim().toLowerCase().startsWith('https://')) {
@@ -136,8 +167,13 @@ form.addEventListener('submit', async (event) => {
     resume.reportValidity();
     return;
   }
-  input.jobId = currentRole.id;
   input.acknowledged = input.acknowledged === 'on';
+  if (futureInterest) {
+    input.kind = 'interest';
+    input.futureConsent = input.acknowledged;
+  } else {
+    input.jobId = currentRole.id;
+  }
 
   let accepting = true;
   formFields.disabled = true;
@@ -152,7 +188,7 @@ form.addEventListener('submit', async (event) => {
     });
     const data = await response.json().catch(() => null);
     if (!response.ok || data?.accepted !== true) {
-      if (response.status === 409) accepting = false;
+      if (response.status === 409 && !futureInterest) accepting = false;
       const message = [400, 409, 429].includes(response.status) && typeof data?.message === 'string'
         ? data.message : 'We could not send your application. Your form is still here. Please try again.';
       showApplicationStatus(message, 'error');
@@ -161,11 +197,13 @@ form.addEventListener('submit', async (event) => {
     accepting = false;
     form.reset();
     formFields.hidden = true;
-    showApplicationStatus('Thank you for applying. If you have applied before with this email address, your original application stays on file.', 'success');
+    showApplicationStatus(futureInterest
+      ? 'Thank you for your interest. If we already have your email on file, your original details stay unchanged.'
+      : 'Thank you for applying. If you have applied before with this email address, your original application stays on file.', 'success');
   } catch {
     showApplicationStatus('We could not confirm receipt. Your form is still here. Please try again.', 'error');
   } finally {
-    submitButton.textContent = 'Send application';
+    submitButton.textContent = futureInterest ? 'Register interest' : 'Send application';
     formFields.disabled = !accepting;
   }
 });
